@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Manager for Sam's Club</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <img src="icons/icon48.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+    <h1>List Manager <span id="version" class="version-badge"></span></h1>
+    <span class="version">v2.1</span>
+  </div>
+  
+  <div class="status-bar" id="statusBar">
+    <span class="status-indicator" id="statusIndicator"></span>
+    <span id="statusText">Checking...</span>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="add">➕ Add Items</button>
+    <button class="tab-btn" data-tab="lists">📋 My Lists</button>
+    <button class="tab-btn" data-tab="bulk">📦 Bulk Import</button>
+    <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+  </div>
+
+  <div class="tab-content active" id="add-tab">
+    <div class="section">
+      <h3>Quick Add</h3>
+      <div class="input-group">
+        <label>Product ID</label>
+        <input type="text" id="productId" placeholder="e.g., 13608361713">
+        <button id="detectProductBtn" class="btn-secondary" style="margin-top: 5px; width: 100%;">🔍 Detect from Page</button>
+      </div>
+      <div class="input-group">
+        <label>Quantity</label>
+        <input type="number" id="quantity" value="1" min="1" max="99">
+      </div>
+      <div class="input-group">
+        <label>Select List</label>
+        <select id="listSelect">
+          <option value="">Select a list...</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Or Create New List</label>
+        <input type="text" id="newListName" placeholder="Enter new list name">
+      </div>
+      <button id="addItemBtn" class="btn-primary">➕ Add to List</button>
+    </div>
+    
+    <div class="section">
+      <h3>Recently Added</h3>
+      <div id="recentItems" class="recent-list">
+        <p class="empty-message">No items added yet</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="lists-tab">
+    <div class="section">
+      <h3>Your Lists</h3>
+      <button id="refreshListsBtn" class="btn-secondary" style="width: 100%;">🔄 Refresh Lists</button>
+      <div id="listsContainer" class="lists-container" style="margin-top: 10px;">
+        <p class="loading">Loading...</p>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h3>Create New List</h3>
+      <div class="input-group">
+        <input type="text" id="createListName" placeholder="Enter list name">
+        <button id="createListBtn" class="btn-primary" style="margin-top: 5px;">✨ Create List</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="bulk-tab">
+    <div class="section">
+      <h3>Bulk Import Products</h3>
+      <div class="input-group">
+        <label>Products (one per line: ID,Quantity)</label>
+        <textarea id="bulkProducts" rows="6" placeholder="Example:&#10;13608361713,2&#10;13585874752,3&#10;980098216,1"></textarea>
+        <small>Format: product_id,quantity (comma-separated)</small>
+      </div>
+      <div class="input-group">
+        <label>Target List</label>
+        <select id="bulkListSelect">
+          <option value="">Select a list...</option>
+        </select>
+      </div>
+      <button id="bulkImportBtn" class="btn-primary">📦 Import All</button>
+      <div id="bulkProgress" class="progress-bar" style="display:none; margin-top: 10px;">
+        <div class="progress-fill"></div>
+      </div>
+      <div id="bulkStatus" class="status-message" style="display: none;"></div>
+    </div>
+    
+    <div class="section">
+      <h3>Bulk Import Tips</h3>
+      <div class="info-text">
+        💡 Each line should contain a product ID and quantity separated by a comma.<br>
+        📋 You can copy-paste from Excel or Google Sheets.<br>
+        ⚡ The import will show progress and report success/failure counts.
+      </div>
+    </div>
+  </div>
+  
+  <div class="tab-content" id="settings-tab">
+    <div class="section">
+      <h3>Extension Settings</h3>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="autoDetectProduct"> Auto-detect product ID on page load
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="showNotifications"> Show desktop notifications
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="confirmBeforeAdd"> Confirm before adding items
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>About</h3>
+      <div class="info-text">
+        <strong>Version:</strong> <span id="aboutVersion">2.1.0</span><br>
+        <strong>Last Update:</strong> <span id="hashLastUpdated">2026-06-01</span><br>
+        <br>
+        <strong>To Update:</strong><br>
+        1. Download latest config.js from developer<br>
+        2. Replace extension's config.js file<br>
+        3. Reload at chrome://extensions/
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Danger Zone</h3>
+      <button id="clearHistoryBtn" class="btn-danger" style="width: 100%;">🗑️ Clear Recent History</button>
+      <div class="info-text" style="margin-top: 8px;">
+        This only clears your recent items history, not your lists or settings.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span id="hashVersionInfo">Ready</span>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
